@@ -130,7 +130,21 @@ h1 em { font-weight: 400; }
 
 footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 16px 40px; }
 .progress { font-family: Caveat, cursive; font-size: 22px; }
-@media (max-width: 560px) { .board { columns: 1; } .text { font-size: 20px; } }
+@media (max-width: 560px) {
+  .board { columns: 2; column-gap: 14px; padding: 16px 14px 48px; }
+  .card { margin-bottom: 6px; }
+  .inner { padding: 14px 12px 12px; }
+  .text { font-size: 16px; margin-top: 6px; }
+  .sticky .text { font-size: 21px; }
+  .block .text { font-size: 19px; }
+  .polaroid .inner { padding: 8px 8px 10px; }
+  .polaroid .photo { font-size: 22px; padding: 8px; }
+  .polaroid .text { font-size: 17px; margin-top: 6px; }
+  .tag { font-size: 9px; }
+  .tape::before { width: 58px; height: 20px; top: 4px; }
+  .done-mark { font-size: 17px; top: 4px; right: 6px; }
+  .chip { padding: 6px 11px; font-size: 12px; }
+}
 @media (prefers-reduced-motion: reduce) { .card { animation: none; transition: none; } }
 </style>
 </head>
