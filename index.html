@@ -83,13 +83,14 @@ h1 em { font-weight: 400; }
 .hint { font-family: Caveat, cursive; font-size: 22px; color: var(--muted); margin: 2px 0 0; }
 
 .board {
-  columns: 4 250px; column-gap: 28px; padding: 24px clamp(16px, 4vw, 56px) 64px;
+  display: flex; align-items: flex-start; gap: 28px; padding: 24px clamp(16px, 4vw, 56px) 64px;
   max-width: 1400px; margin: 0 auto;
 }
 .card {
-  break-inside: avoid; display: inline-block; width: 100%; padding-top: 14px; margin: 0 0 16px; position: relative; cursor: pointer;
+  display: block; padding-top: 14px; margin: 0 0 16px; position: relative; cursor: pointer;
   transform: rotate(var(--r)); transition: transform .25s ease;
 }
+.col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; }
 .card[hidden] { display: none; }
 .card:focus-visible { outline: none; }
 .board.anim .card { animation: drop .5s backwards; animation-delay: var(--d); }
@@ -182,7 +183,7 @@ footer {
   .focus-btn { font-size: 20px; }
   .focus-btn strong { font-size: 17px; }
   .hint { font-size: 19px; }
-  .board { columns: 2; column-gap: 14px; padding: 12px 14px 40px; }
+  .board { gap: 14px; padding: 12px 14px 40px; }
   .card { margin-bottom: 6px; }
   .inner { padding: 14px 12px 12px; }
   .text { font-size: 16px; margin-top: 6px; }
@@ -297,16 +298,31 @@ function setDone(card, idx, on) {
   card.setAttribute("aria-pressed", String(on));
 }
 
+// Plain flex columns, not CSS multi-column: iOS Safari makes cards inside multicol
+// vanish for a frame while they animate (the tap press / checked outline).
+let cards = [];
+const colCount = () => matchMedia("(max-width: 560px)").matches ? 2
+  : Math.max(1, Math.min(4, Math.floor((board.clientWidth + 28) / 278)));
+
+function layout() {
+  const n = colCount();
+  const cols = Array.from({ length: n }, () => Object.assign(document.createElement("div"), { className: "col" }));
+  board.replaceChildren(...cols);
+  for (const card of cards) {
+    if (card.hidden) { cols[n - 1].appendChild(card); continue; }
+    cols.reduce((a, b) => (b.offsetHeight < a.offsetHeight ? b : a)).appendChild(card);
+  }
+  board.dataset.cols = n;
+}
+
 function applyFilter() {
-  board.querySelectorAll(".card").forEach(c => {
-    const hide = active !== "all" && c.dataset.theme !== active;
-    c.hidden = hide;
-  });
+  cards.forEach(c => { c.hidden = active !== "all" && c.dataset.theme !== active; });
   filters.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.k === active)));
+  layout();
 }
 
 function render() {
-  board.innerHTML = "";
+  cards = [];
   order.forEach((idx, pos) => {
     const [theme, a, b, head] = ITEMS[idx];
     const style = styleFor(idx, ITEMS[idx]);
@@ -336,7 +352,7 @@ function render() {
       e.preventDefault();
       if (!e.repeat) toggle();
     });
-    board.appendChild(card);
+    cards.push(card);
   });
   applyFilter();
   updateStatus();
@@ -427,6 +443,12 @@ function disarm() { clearTimeout(armT); resetBtn.classList.remove("armed"); rese
 renderFilters();
 render();
 renderFocus();
+
+let resizeT;
+addEventListener("resize", () => {
+  clearTimeout(resizeT);
+  resizeT = setTimeout(() => { if (+board.dataset.cols !== colCount()) layout(); }, 150);
+});
 
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   navigator.serviceWorker.register("sw.js").catch(() => {});
