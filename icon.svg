@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" fill="#e9e2d6"/>
+  <g transform="translate(512 540) rotate(-7)">
+    <rect x="-300" y="-330" width="600" height="660" fill="#fffdf8"/>
+    <rect x="-260" y="-290" width="520" height="460" fill="#2f8f5b"/>
+  </g>
+  <g transform="translate(560 520) rotate(6)">
+    <rect x="-260" y="-290" width="520" height="580" fill="#fffdf8"/>
+    <rect x="-225" y="-255" width="450" height="400" fill="#d9534f"/>
+    <text x="0" y="-15" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="250" fill="#fff">10</text>
+    <text x="0" y="230" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="84" fill="#23201c">years</text>
+  </g>
+  <circle cx="560" cy="250" r="30" fill="#d98a2b"/>
+</svg>

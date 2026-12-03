@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Next Ten Years</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ten Years">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#e9e2d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1a17" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #e9e2d6;
+  --cork: radial-gradient(circle at 20% 30%, rgba(120,90,50,.08) 0 2px, transparent 3px) 0 0/22px 22px,
+          radial-gradient(circle at 70% 60%, rgba(120,90,50,.06) 0 1.5px, transparent 2.5px) 0 0/17px 17px;
+  --ink: #23201c;
+  --muted: #6d655a;
+  --paper: #fffdf8;
+  --shadow: 0 1px 2px rgba(0,0,0,.08), 0 8px 18px rgba(40,30,20,.14);
+  --body: #d9534f; --money: #2f8f5b; --people: #d98a2b; --mind: #4a6fd1; --craft: #8a4fc9; --live: #1f9aa8;
+  --chip: #fffaf0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1c1a17; --ink: #f1ebe1; --muted: #a69d90; --paper: #2a2723;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 22px rgba(0,0,0,.45); --chip: #2a2723;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1c1a17; --ink: #f1ebe1; --muted: #a69d90; --paper: #2a2723;
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 22px rgba(0,0,0,.45); --chip: #2a2723;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; color: var(--ink); background: var(--cork), var(--bg);
+  font-family: Inter, system-ui, sans-serif; overflow-x: hidden;
+}
+header { text-align: center; padding: max(48px, calc(env(safe-area-inset-top) + 24px)) 16px 8px; }
+body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); -webkit-tap-highlight-color: transparent; }
+.card, .chip { -webkit-user-select: none; user-select: none; touch-action: manipulation; }
+footer { padding-bottom: max(40px, calc(env(safe-area-inset-bottom) + 24px)) !important; }
+.eyebrow { font-family: Caveat, cursive; font-size: 28px; color: var(--muted); margin: 0; }
+h1 {
+  font-family: Fraunces, Georgia, serif; font-weight: 700; margin: 0;
+  font-size: clamp(40px, 8vw, 88px); line-height: .95; letter-spacing: -.02em;
+}
+h1 em { font-weight: 400; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 20px 16px 8px; }
+.chip {
+  border: 1.5px solid var(--ink); background: var(--chip); color: var(--ink);
+  font: 600 13px Inter, sans-serif; padding: 7px 14px; border-radius: 999px; cursor: pointer;
+  transition: transform .15s, background .15s;
+}
+.chip:hover { transform: translateY(-1px); }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.chip .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+.actions .chip { border-style: dashed; }
+
+.focus {
+  max-width: 640px; margin: 16px auto 0; padding: 0 16px; text-align: center;
+  font-family: Caveat, cursive; font-size: 26px; min-height: 40px; color: var(--muted);
+}
+.focus strong { color: var(--ink); font-family: Fraunces, serif; font-size: 22px; font-style: italic; font-weight: 400; }
+
+.board {
+  columns: 4 250px; column-gap: 28px; padding: 28px clamp(16px, 4vw, 56px) 80px;
+  max-width: 1400px; margin: 0 auto;
+}
+.card {
+  break-inside: avoid; display: inline-block; width: 100%; padding-top: 14px; margin: 0 0 16px; position: relative; cursor: pointer;
+  transform: rotate(var(--r)); transition: transform .25s ease, opacity .3s, filter .3s, box-shadow .25s;
+}
+.board.anim .card { animation: drop .5s backwards; animation-delay: var(--d); }
+@media (hover: hover) { .card:hover { transform: rotate(0deg) scale(1.04); z-index: 5; } }
+.card:active { transform: rotate(0deg) scale(.97); }
+.card.dim { opacity: .18; filter: grayscale(1); pointer-events: none; }
+.card.picked { transform: rotate(0deg) scale(1.08); z-index: 6; }
+.card.picked .inner { outline: 3px solid var(--c); outline-offset: 4px; }
+@keyframes drop { from { opacity: 0; transform: translateY(-24px) rotate(calc(var(--r) * 3)); } }
+
+.inner { background: var(--paper); box-shadow: var(--shadow); padding: 22px 20px 20px; }
+.tag { font: 600 10px Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--c); }
+.text { font-family: Fraunces, Georgia, serif; font-size: 22px; line-height: 1.2; margin: 8px 0 0; }
+.text .second { display: block; font-style: italic; font-weight: 400; color: var(--muted); font-size: .85em; margin-top: 4px; }
+.done-mark { position: absolute; top: 10px; right: 12px; font-family: Caveat, cursive; font-size: 22px; color: var(--c); opacity: 0; transform: scale(.6) rotate(-8deg); transition: .2s; }
+.card.done .done-mark { opacity: 1; transform: scale(1) rotate(-8deg); }
+
+/* style: sticky note */
+.sticky .inner { background: color-mix(in srgb, var(--c) 22%, #fff7d6); color: #23201c; }
+.sticky .text { font-family: Caveat, cursive; font-size: 30px; font-weight: 700; line-height: 1.05; }
+.sticky .text .second { color: #4d473f; font-family: Caveat, cursive; font-style: normal; }
+.sticky .tag { color: #23201c; opacity: .6; }
+
+/* style: polaroid */
+.polaroid .inner { padding: 12px 12px 18px; }
+.polaroid .photo {
+  aspect-ratio: 1 / .85; display: grid; place-items: center; padding: 16px; text-align: center;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--c) 85%, #000) , color-mix(in srgb, var(--c) 55%, #fff));
+  color: #fff; font-family: Fraunces, serif; font-weight: 700; font-size: 34px; line-height: 1; letter-spacing: -.01em;
+  text-shadow: 0 2px 12px rgba(0,0,0,.2);
+}
+.polaroid .text { font-family: Caveat, cursive; font-size: 24px; text-align: center; margin-top: 10px; }
+.polaroid .text .second { font-family: Caveat, cursive; font-style: normal; }
+.polaroid .tag { display: none; }
+
+/* style: bold block */
+.block .inner { background: var(--c); color: #fff; }
+.block .tag { color: rgba(255,255,255,.75); }
+.block .text { font-size: 28px; font-weight: 700; }
+.block .text .second { color: rgba(255,255,255,.85); }
+.block .done-mark { color: #fff; }
+
+/* tape + pin */
+.tape::before {
+  content: ""; position: absolute; top: 2px; left: 50%; width: 92px; height: 26px; transform: translateX(-50%) rotate(-3deg);
+  background: rgba(255, 250, 225, .65); box-shadow: 0 1px 2px rgba(0,0,0,.08); z-index: 2;
+  border-left: 1px dashed rgba(0,0,0,.06); border-right: 1px dashed rgba(0,0,0,.06);
+}
+.pin::before {
+  content: ""; position: absolute; top: 7px; left: 50%; width: 16px; height: 16px; border-radius: 50%; transform: translateX(-50%);
+  background: radial-gradient(circle at 35% 35%, #fff8, transparent 40%), var(--c); box-shadow: 0 3px 5px rgba(0,0,0,.3); z-index: 2;
+}
+
+footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 16px 40px; }
+.progress { font-family: Caveat, cursive; font-size: 22px; }
+@media (max-width: 560px) { .board { columns: 1; } .text { font-size: 20px; } }
+@media (prefers-reduced-motion: reduce) { .card { animation: none; transition: none; } }
+</style>
+</head>
+<body>
+<header>
+  <p class="eyebrow">a board for</p>
+  <h1>the next <em>ten</em> years</h1>
+</header>
+
+<nav class="controls" id="filters" aria-label="Filter by theme"></nav>
+<div class="controls actions">
+  <button class="chip" id="shuffle">↻ shuffle board</button>
+  <button class="chip" id="pick">✦ pick today's focus</button>
+  <button class="chip" id="reset">clear checkmarks</button>
+</div>
+<p class="focus" id="focus">tap a card to check it off · press “pick today's focus” for one thing to work on</p>
+
+<main class="board" id="board"></main>
+<footer><span class="progress" id="progress"></span></footer>
+
+<script>
+const THEMES = {
+  body:   { label: "Body",   color: "var(--body)" },
+  money:  { label: "Money",  color: "var(--money)" },
+  people: { label: "People", color: "var(--people)" },
+  mind:   { label: "Mind",   color: "var(--mind)" },
+  craft:  { label: "Craft",  color: "var(--craft)" },
+  live:   { label: "Live",   color: "var(--live)" },
+};
+// [theme, main line, second line, polaroid headline]
+const ITEMS = [
+  ["body", "sleep 8 hours.", "protect it like money.", "8 hrs"],
+  ["body", "lift weights 3x a week.", "", "3×"],
+  ["body", "walk every day.", ""],
+  ["body", "eat mostly whole foods.", "cook more."],
+  ["body", "don't drink much.", ""],
+  ["body", "see a doctor and dentist yearly.", ""],
+  ["money", "spend less than you earn.", "invest the gap automatically."],
+  ["money", "buy index funds.", "don't touch them.", "hold."],
+  ["money", "keep 6 months of expenses in cash.", "", "6 months"],
+  ["money", "no consumer debt.", ""],
+  ["money", "enough is a number.", "know yours.", "enough."],
+  ["people", "marry well.", "invest in that relationship every week."],
+  ["people", "call your parents.", "they won't be around forever.", "call home"],
+  ["people", "keep 3–5 close friends.", "show up for them."],
+  ["people", "be kind.", "it compounds too.", "be kind"],
+  ["mind", "read books, not feeds.", "", "books > feeds"],
+  ["mind", "delete apps that make you feel worse.", ""],
+  ["mind", "learn to sit with boredom.", ""],
+  ["mind", "write things down.", ""],
+  ["mind", "don't compare your chapter 3", "to someone's chapter 20.", "ch. 3"],
+  ["craft", "build things you own.", "", "own it"],
+  ["craft", "ship more than you plan.", ""],
+  ["craft", "say no to most things.", "", "no."],
+  ["craft", "protect your mornings.", ""],
+  ["live", "get outside.", "see the sun.", "sun"],
+  ["live", "travel while it's easy.", "", "go."],
+];
+
+const STORE = "vision-board-done";
+let done = new Set();
+try { done = new Set(JSON.parse(localStorage.getItem(STORE) || "[]")); } catch {}
+const save = () => { try { localStorage.setItem(STORE, JSON.stringify([...done])); } catch {} };
+
+const board = document.getElementById("board");
+const filters = document.getElementById("filters");
+const focusEl = document.getElementById("focus");
+let active = "all";
+let order = ITEMS.map((_, i) => i);
+
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function styleFor(i, item) {
+  if (item[3] && i % 2 === 0) return "polaroid";
+  return ["sticky", "plain", "block", "sticky", "plain"][i % 5];
+}
+
+function render() {
+  board.innerHTML = "";
+  order.forEach((idx, pos) => {
+    const [theme, a, b, head] = ITEMS[idx];
+    const style = styleFor(idx, ITEMS[idx]);
+    const card = document.createElement("article");
+    card.className = `card ${style === "plain" ? "" : style} ${pos % 3 === 0 ? "pin" : "tape"}`;
+    card.dataset.idx = idx; card.dataset.theme = theme;
+    card.style.setProperty("--c", THEMES[theme].color);
+    card.style.setProperty("--r", ((Math.random() * 5) - 2.5).toFixed(2) + "deg");
+    card.style.setProperty("--d", (pos * 12) + "ms");
+    card.tabIndex = 0;
+    card.setAttribute("role", "button");
+    const photo = style === "polaroid" ? `<div class="photo">${head}</div>` : "";
+    card.innerHTML = `<div class="inner">${photo}
+      <div class="tag">${THEMES[theme].label}</div>
+      <p class="text">${a}${b ? `<span class="second">${b}</span>` : ""}</p>
+      <span class="done-mark">✓ doing it</span></div>`;
+    if (done.has(idx)) card.classList.add("done");
+    if (active !== "all" && active !== theme) card.classList.add("dim");
+    const toggle = () => {
+      done.has(idx) ? done.delete(idx) : done.add(idx);
+      card.classList.toggle("done"); save(); progress();
+    };
+    card.addEventListener("click", toggle);
+    card.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+    board.appendChild(card);
+  });
+  progress();
+}
+
+function renderFilters() {
+  const opts = [["all", "Everything", "var(--ink)"], ...Object.entries(THEMES).map(([k, t]) => [k, t.label, t.color])];
+  filters.innerHTML = opts.map(([k, label, c]) =>
+    `<button class="chip" data-k="${k}" aria-pressed="${k === active}"><span class="dot" style="background:${c}"></span>${label}</button>`).join("");
+  filters.querySelectorAll("button").forEach(btn => btn.onclick = () => {
+    active = btn.dataset.k; renderFilters();
+    board.querySelectorAll(".card").forEach(c => c.classList.toggle("dim", active !== "all" && c.dataset.theme !== active));
+  });
+}
+
+function progress() {
+  document.getElementById("progress").textContent = `${done.size} of ${ITEMS.length} in motion`;
+}
+
+document.getElementById("shuffle").onclick = () => { order = shuffle(order); board.classList.add("anim"); render(); };
+document.getElementById("reset").onclick = () => { done.clear(); save(); render(); };
+document.getElementById("pick").onclick = () => {
+  const pool = order.filter(i => active === "all" || ITEMS[i][0] === active);
+  const idx = pool[Math.floor(Math.random() * pool.length)];
+  board.querySelectorAll(".picked").forEach(c => c.classList.remove("picked"));
+  const card = board.querySelector(`[data-idx="${idx}"]`);
+  card.classList.add("picked");
+  card.scrollIntoView({ behavior: "smooth", block: "center" });
+  const [, a, b] = ITEMS[idx];
+  focusEl.innerHTML = `today, just this: <strong>${a} ${b}</strong>`;
+};
+
+renderFilters();
+render();
+
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+</script>
+</body>
+</html>
