@@ -167,7 +167,7 @@ footer {
   background: none; border: 0; color: var(--muted); font: 13px Inter, sans-serif; text-decoration: underline;
   text-underline-offset: 3px; padding: 12px 10px; min-height: 44px; cursor: pointer;
 }
-.linkbtn.armed { color: color-mix(in srgb, var(--body) 75%, var(--ink)); font-weight: 600; }
+.linkbtn.armed { color: color-mix(in srgb, var(--body) 60%, var(--ink)); font-weight: 600; }
 
 @media (max-width: 560px) {
   header { padding-top: max(16px, calc(env(safe-area-inset-top) + 8px)); padding-bottom: 0; }
@@ -271,6 +271,7 @@ let done = new Set(load(DONE_KEY, []));
 const todayKey = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
 const savedFocus = load(FOCUS_KEY, null);
 let focusIdx = savedFocus && savedFocus.date === todayKey() && ITEMS[savedFocus.idx] ? savedFocus.idx : null;
+let focusDate = focusIdx !== null ? todayKey() : null; // in memory too, so blocked storage can't lose today's pick
 
 const board = document.getElementById("board");
 const filters = document.getElementById("filters");
@@ -379,7 +380,8 @@ pickBtn.onclick = () => {
   const fresh = visible.filter(i => !done.has(i) && i !== focusIdx);
   const pool = fresh.length ? fresh : (visible.filter(i => i !== focusIdx).length ? visible.filter(i => i !== focusIdx) : visible);
   focusIdx = pool[Math.floor(Math.random() * pool.length)];
-  store(FOCUS_KEY, { date: todayKey(), idx: focusIdx });
+  focusDate = todayKey();
+  store(FOCUS_KEY, { date: focusDate, idx: focusIdx });
   board.querySelectorAll(".picked").forEach(c => c.classList.remove("picked"));
   cardEl(focusIdx).classList.add("picked");
   renderFocus();
@@ -389,9 +391,8 @@ pickBtn.onclick = () => {
 // iOS resumes home-screen apps instead of relaunching them, so re-check the date on resume
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState !== "visible" || focusIdx === null) return;
-  const f = load(FOCUS_KEY, null);
-  if (f && f.date === todayKey()) return;
-  focusIdx = null;
+  if (focusDate === todayKey()) return;
+  focusIdx = null; focusDate = null;
   board.querySelectorAll(".picked").forEach(c => c.classList.remove("picked"));
   renderFocus();
 });
