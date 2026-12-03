@@ -270,8 +270,9 @@ const DONE_KEY = "vision-board-done", FOCUS_KEY = "vision-board-focus";
 let done = new Set(load(DONE_KEY, []));
 const todayKey = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
 const savedFocus = load(FOCUS_KEY, null);
-let focusIdx = savedFocus && savedFocus.date === todayKey() && ITEMS[savedFocus.idx] ? savedFocus.idx : null;
-let focusDate = focusIdx !== null ? todayKey() : null; // in memory too, so blocked storage can't lose today's pick
+const startDay = todayKey(); // read the date once so a midnight rollover can't split the two checks
+let focusIdx = savedFocus && savedFocus.date === startDay && ITEMS[savedFocus.idx] ? savedFocus.idx : null;
+let focusDate = focusIdx !== null ? startDay : null; // in memory too, so blocked storage can't lose today's pick
 
 const board = document.getElementById("board");
 const filters = document.getElementById("filters");
