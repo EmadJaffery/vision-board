@@ -21,101 +21,127 @@
   --cork: radial-gradient(circle at 20% 30%, rgba(120,90,50,.08) 0 2px, transparent 3px) 0 0/22px 22px,
           radial-gradient(circle at 70% 60%, rgba(120,90,50,.06) 0 1.5px, transparent 2.5px) 0 0/17px 17px;
   --ink: #23201c;
-  --muted: #6d655a;
+  --muted: #62594f;
   --paper: #fffdf8;
   --shadow: 0 1px 2px rgba(0,0,0,.08), 0 8px 18px rgba(40,30,20,.14);
-  --body: #d9534f; --money: #2f8f5b; --people: #d98a2b; --mind: #4a6fd1; --craft: #8a4fc9; --live: #1f9aa8;
+  --body: #d9534f; --money: #2f8f5b; --people: #b86e14; --mind: #4a6fd1; --craft: #8a4fc9; --live: #177d89;
   --chip: #fffaf0;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #1c1a17; --ink: #f1ebe1; --muted: #a69d90; --paper: #2a2723;
     --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 22px rgba(0,0,0,.45); --chip: #2a2723;
+    --body: #ee7570; --money: #52b77d; --people: #e59a45; --mind: #7c9cf0; --craft: #b380e6; --live: #4bc2cf;
   }
 }
 :root[data-theme="dark"] {
   --bg: #1c1a17; --ink: #f1ebe1; --muted: #a69d90; --paper: #2a2723;
   --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 22px rgba(0,0,0,.45); --chip: #2a2723;
+  --body: #ee7570; --money: #52b77d; --people: #e59a45; --mind: #7c9cf0; --craft: #b380e6; --live: #4bc2cf;
 }
 * { box-sizing: border-box; }
 body {
   margin: 0; color: var(--ink); background: var(--cork), var(--bg);
   font-family: Inter, system-ui, sans-serif; overflow-x: hidden;
+  padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right);
+  -webkit-tap-highlight-color: transparent;
 }
+.card, .chip, .linkbtn { -webkit-user-select: none; user-select: none; touch-action: manipulation; }
+
 header { text-align: center; padding: max(48px, calc(env(safe-area-inset-top) + 24px)) 16px 8px; }
-body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); -webkit-tap-highlight-color: transparent; }
-.card, .chip { -webkit-user-select: none; user-select: none; touch-action: manipulation; }
-footer { padding-bottom: max(40px, calc(env(safe-area-inset-bottom) + 24px)) !important; }
 .eyebrow { font-family: Caveat, cursive; font-size: 28px; color: var(--muted); margin: 0; }
 h1 {
   font-family: Fraunces, Georgia, serif; font-weight: 700; margin: 0;
   font-size: clamp(40px, 8vw, 88px); line-height: .95; letter-spacing: -.02em;
 }
 h1 em { font-weight: 400; }
-.controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 20px 16px 8px; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 20px 16px 4px; }
+.actions { padding-top: 6px; }
 .chip {
   border: 1.5px solid var(--ink); background: var(--chip); color: var(--ink);
   font: 600 13px Inter, sans-serif; padding: 7px 14px; border-radius: 999px; cursor: pointer;
+  min-height: 36px; white-space: nowrap; flex: none;
   transition: transform .15s, background .15s;
 }
-.chip:hover { transform: translateY(-1px); }
+@media (hover: hover) { .chip:hover { transform: translateY(-1px); } }
 .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 .chip .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
 .actions .chip { border-style: dashed; }
+.chip:focus-visible, .linkbtn:focus-visible, .focus-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
-.focus {
-  max-width: 640px; margin: 16px auto 0; padding: 0 16px; text-align: center;
-  font-family: Caveat, cursive; font-size: 26px; min-height: 40px; color: var(--muted);
+.focus { max-width: 640px; margin: 12px auto 0; padding: 0 16px; text-align: center; min-height: 28px; }
+.focus-btn {
+  background: none; border: 0; padding: 4px 6px; cursor: pointer; color: var(--ink);
+  font-family: Caveat, cursive; font-size: 24px;
 }
-.focus strong { color: var(--ink); font-family: Fraunces, serif; font-size: 22px; font-style: italic; font-weight: 400; }
+.focus-btn strong { font-family: Fraunces, serif; font-size: 20px; font-style: italic; font-weight: 400; }
+.hint { font-family: Caveat, cursive; font-size: 22px; color: var(--muted); margin: 2px 0 0; }
 
 .board {
-  columns: 4 250px; column-gap: 28px; padding: 28px clamp(16px, 4vw, 56px) 80px;
+  columns: 4 250px; column-gap: 28px; padding: 24px clamp(16px, 4vw, 56px) 64px;
   max-width: 1400px; margin: 0 auto;
 }
 .card {
   break-inside: avoid; display: inline-block; width: 100%; padding-top: 14px; margin: 0 0 16px; position: relative; cursor: pointer;
-  transform: rotate(var(--r)); transition: transform .25s ease, opacity .3s, filter .3s, box-shadow .25s;
+  transform: rotate(var(--r)); transition: transform .25s ease;
 }
+.card[hidden] { display: none; }
+.card:focus-visible { outline: none; }
+.card:focus-visible .inner { outline: 3px solid var(--ink); outline-offset: 4px; }
 .board.anim .card { animation: drop .5s backwards; animation-delay: var(--d); }
 @media (hover: hover) { .card:hover { transform: rotate(0deg) scale(1.04); z-index: 5; } }
 .card:active { transform: rotate(0deg) scale(.97); }
-.card.dim { opacity: .18; filter: grayscale(1); pointer-events: none; }
-.card.picked { transform: rotate(0deg) scale(1.08); z-index: 6; }
+.card.picked { transform: rotate(0deg) scale(1.04); z-index: 6; }
 .card.picked .inner { outline: 3px solid var(--c); outline-offset: 4px; }
 @keyframes drop { from { opacity: 0; transform: translateY(-24px) rotate(calc(var(--r) * 3)); } }
 
-.inner { background: var(--paper); box-shadow: var(--shadow); padding: 22px 20px 20px; }
-.tag { font: 600 10px Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--c); }
+.inner { position: relative; background: var(--paper); box-shadow: var(--shadow); padding: 22px 20px 20px; transition: box-shadow .2s; }
+.card.done .inner { box-shadow: var(--shadow), inset 0 0 0 3px var(--c); }
+.tag { font: 600 10px Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--c); padding-right: 28px; }
 .text { font-family: Fraunces, Georgia, serif; font-size: 22px; line-height: 1.2; margin: 8px 0 0; }
 .text .second { display: block; font-style: italic; font-weight: 400; color: var(--muted); font-size: .85em; margin-top: 4px; }
-.done-mark { position: absolute; top: 10px; right: 12px; font-family: Caveat, cursive; font-size: 22px; color: var(--c); opacity: 0; transform: scale(.6) rotate(-8deg); transition: .2s; }
-.card.done .done-mark { opacity: 1; transform: scale(1) rotate(-8deg); }
+
+/* check badge: hollow circle until done, then a filled ✓ */
+.check {
+  position: absolute; top: 10px; right: 10px; width: 24px; height: 24px; border-radius: 50%;
+  display: grid; place-items: center; font: 700 13px Inter, sans-serif; line-height: 1;
+  border: 2px solid currentColor; opacity: .35; color: var(--ink); background: transparent;
+  transition: transform .2s, opacity .2s, background .2s;
+}
+.check::after { content: ""; }
+.card.done .check { opacity: 1; background: var(--c); border-color: var(--c); color: #fff; transform: scale(1.08); }
+.card.done .check::after { content: "✓"; }
 
 /* style: sticky note */
 .sticky .inner { background: color-mix(in srgb, var(--c) 22%, #fff7d6); color: #23201c; }
 .sticky .text { font-family: Caveat, cursive; font-size: 30px; font-weight: 700; line-height: 1.05; }
 .sticky .text .second { color: #4d473f; font-family: Caveat, cursive; font-style: normal; }
-.sticky .tag { color: #23201c; opacity: .6; }
+.sticky .tag { color: #23201c; }
+.sticky .check { color: #23201c; }
 
 /* style: polaroid */
 .polaroid .inner { padding: 12px 12px 18px; }
 .polaroid .photo {
   aspect-ratio: 1 / .85; display: grid; place-items: center; padding: 16px; text-align: center;
-  background: linear-gradient(135deg, color-mix(in srgb, var(--c) 85%, #000) , color-mix(in srgb, var(--c) 55%, #fff));
+  background: radial-gradient(circle at 25% 20%, rgba(255,255,255,.22), transparent 60%),
+              linear-gradient(135deg, color-mix(in srgb, var(--c) 70%, #000), color-mix(in srgb, var(--c) 92%, #000));
   color: #fff; font-family: Fraunces, serif; font-weight: 700; font-size: 34px; line-height: 1; letter-spacing: -.01em;
-  text-shadow: 0 2px 12px rgba(0,0,0,.2);
+  text-shadow: 0 2px 12px rgba(0,0,0,.25);
 }
 .polaroid .text { font-family: Caveat, cursive; font-size: 24px; text-align: center; margin-top: 10px; }
 .polaroid .text .second { font-family: Caveat, cursive; font-style: normal; }
 .polaroid .tag { display: none; }
+.polaroid .check { top: 18px; right: 18px; color: #fff; opacity: .7; }
+.polaroid.done .check, .block.done .check { background: #fff; border-color: #fff; color: color-mix(in srgb, var(--c) 75%, #000); }
 
 /* style: bold block */
-.block .inner { background: var(--c); color: #fff; }
-.block .tag { color: rgba(255,255,255,.75); }
+.block .inner { background: color-mix(in srgb, var(--c) 78%, #000); color: #fff; }
+.block .tag { color: #fff; }
 .block .text { font-size: 28px; font-weight: 700; }
-.block .text .second { color: rgba(255,255,255,.85); }
-.block .done-mark { color: #fff; }
+.block .text .second { color: #fff; }
+.block .check { color: #fff; opacity: .7; }
+.block.done .inner { box-shadow: var(--shadow), inset 0 0 0 3px #fff; }
 
 /* tape + pin */
 .tape::before {
@@ -128,10 +154,31 @@ h1 em { font-weight: 400; }
   background: radial-gradient(circle at 35% 35%, #fff8, transparent 40%), var(--c); box-shadow: 0 3px 5px rgba(0,0,0,.3); z-index: 2;
 }
 
-footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 16px 40px; }
-.progress { font-family: Caveat, cursive; font-size: 22px; }
+footer {
+  text-align: center; color: var(--muted); font-size: 13px;
+  padding: 0 16px max(40px, calc(env(safe-area-inset-bottom) + 24px));
+}
+.progress { font-family: Caveat, cursive; font-size: 24px; color: var(--ink); display: block; }
+.linkbtn {
+  background: none; border: 0; color: var(--muted); font: 13px Inter, sans-serif; text-decoration: underline;
+  text-underline-offset: 3px; padding: 12px 10px; min-height: 44px; cursor: pointer;
+}
+.linkbtn.armed { color: var(--body); font-weight: 600; }
+
 @media (max-width: 560px) {
-  .board { columns: 2; column-gap: 14px; padding: 16px 14px 48px; }
+  header { padding-top: max(16px, calc(env(safe-area-inset-top) + 8px)); padding-bottom: 0; }
+  .eyebrow { font-size: 20px; }
+  h1 { font-size: 36px; }
+  #filters {
+    flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding: 12px 16px 4px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  #filters::-webkit-scrollbar { display: none; }
+  .chip { min-height: 44px; padding: 8px 14px; font-size: 13px; }
+  .focus-btn { font-size: 20px; }
+  .focus-btn strong { font-size: 17px; }
+  .hint { font-size: 19px; }
+  .board { columns: 2; column-gap: 14px; padding: 12px 14px 40px; }
   .card { margin-bottom: 6px; }
   .inner { padding: 14px 12px 12px; }
   .text { font-size: 16px; margin-top: 6px; }
@@ -142,10 +189,12 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 16
   .polaroid .text { font-size: 17px; margin-top: 6px; }
   .tag { font-size: 9px; }
   .tape::before { width: 58px; height: 20px; top: 4px; }
-  .done-mark { font-size: 17px; top: 4px; right: 6px; }
-  .chip { padding: 6px 11px; font-size: 12px; }
+  .check { top: 8px; right: 8px; width: 22px; height: 22px; font-size: 12px; }
+  .polaroid .check { top: 13px; right: 13px; }
 }
-@media (prefers-reduced-motion: reduce) { .card { animation: none; transition: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .board.anim .card, .card, .chip, .check, .inner { animation: none !important; transition: none !important; }
+}
 </style>
 </head>
 <body>
@@ -156,14 +205,19 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 16
 
 <nav class="controls" id="filters" aria-label="Filter by theme"></nav>
 <div class="controls actions">
-  <button class="chip" id="shuffle">↻ shuffle board</button>
+  <button class="chip" id="shuffle">↻ shuffle</button>
   <button class="chip" id="pick">✦ pick today's focus</button>
-  <button class="chip" id="reset">clear checkmarks</button>
 </div>
-<p class="focus" id="focus">tap a card to check it off · press “pick today's focus” for one thing to work on</p>
+<div class="focus" aria-live="polite">
+  <div id="focus"></div>
+  <p class="hint" id="hint">tap a card to mark it in motion</p>
+</div>
 
 <main class="board" id="board"></main>
-<footer><span class="progress" id="progress"></span></footer>
+<footer>
+  <span class="progress" id="progress" aria-live="polite"></span>
+  <button class="linkbtn" id="reset" hidden>clear checkmarks</button>
+</footer>
 
 <script>
 const THEMES = {
@@ -204,14 +258,23 @@ const ITEMS = [
   ["live", "travel while it's easy.", "", "go."],
 ];
 
-const STORE = "vision-board-done";
-let done = new Set();
-try { done = new Set(JSON.parse(localStorage.getItem(STORE) || "[]")); } catch {}
-const save = () => { try { localStorage.setItem(STORE, JSON.stringify([...done])); } catch {} };
+// ---- storage (every access guarded: private mode / blocked storage must not break the app)
+const load = (k, fallback) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fallback; } catch { return fallback; } };
+const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const DONE_KEY = "vision-board-done", FOCUS_KEY = "vision-board-focus";
+
+let done = new Set(load(DONE_KEY, []));
+const todayKey = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+const savedFocus = load(FOCUS_KEY, null);
+let focusIdx = savedFocus && savedFocus.date === todayKey() && ITEMS[savedFocus.idx] ? savedFocus.idx : null;
 
 const board = document.getElementById("board");
 const filters = document.getElementById("filters");
 const focusEl = document.getElementById("focus");
+const hintEl = document.getElementById("hint");
+const pickBtn = document.getElementById("pick");
+const resetBtn = document.getElementById("reset");
+const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 let active = "all";
 let order = ITEMS.map((_, i) => i);
 
@@ -219,6 +282,21 @@ function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.fl
 function styleFor(i, item) {
   if (item[3] && i % 2 === 0) return "polaroid";
   return ["sticky", "plain", "block", "sticky", "plain"][i % 5];
+}
+const tiltFor = idx => ((((idx * 37) % 11) - 5) * 0.45).toFixed(2) + "deg";
+const cardEl = idx => board.querySelector(`[data-idx="${idx}"]`);
+
+function setDone(card, idx, on) {
+  card.classList.toggle("done", on);
+  card.setAttribute("aria-pressed", String(on));
+}
+
+function applyFilter() {
+  board.querySelectorAll(".card").forEach(c => {
+    const hide = active !== "all" && c.dataset.theme !== active;
+    c.hidden = hide;
+  });
+  filters.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.k === active)));
 }
 
 function render() {
@@ -230,54 +308,100 @@ function render() {
     card.className = `card ${style === "plain" ? "" : style} ${pos % 3 === 0 ? "pin" : "tape"}`;
     card.dataset.idx = idx; card.dataset.theme = theme;
     card.style.setProperty("--c", THEMES[theme].color);
-    card.style.setProperty("--r", ((Math.random() * 5) - 2.5).toFixed(2) + "deg");
+    card.style.setProperty("--r", tiltFor(idx));
     card.style.setProperty("--d", (pos * 12) + "ms");
     card.tabIndex = 0;
     card.setAttribute("role", "button");
-    const photo = style === "polaroid" ? `<div class="photo">${head}</div>` : "";
+    const photo = style === "polaroid" ? `<div class="photo" aria-hidden="true">${head}</div>` : "";
     card.innerHTML = `<div class="inner">${photo}
       <div class="tag">${THEMES[theme].label}</div>
       <p class="text">${a}${b ? `<span class="second">${b}</span>` : ""}</p>
-      <span class="done-mark">✓ doing it</span></div>`;
-    if (done.has(idx)) card.classList.add("done");
-    if (active !== "all" && active !== theme) card.classList.add("dim");
+      <span class="check" aria-hidden="true"></span></div>`;
+    setDone(card, idx, done.has(idx));
+    if (idx === focusIdx) card.classList.add("picked");
     const toggle = () => {
-      done.has(idx) ? done.delete(idx) : done.add(idx);
-      card.classList.toggle("done"); save(); progress();
+      const on = !done.has(idx);
+      on ? done.add(idx) : done.delete(idx);
+      setDone(card, idx, on); store(DONE_KEY, [...done]); updateStatus();
     };
     card.addEventListener("click", toggle);
-    card.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+    card.addEventListener("keydown", e => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      e.preventDefault();
+      if (!e.repeat) toggle();
+    });
     board.appendChild(card);
   });
-  progress();
+  applyFilter();
+  updateStatus();
 }
 
 function renderFilters() {
-  const opts = [["all", "Everything", "var(--ink)"], ...Object.entries(THEMES).map(([k, t]) => [k, t.label, t.color])];
+  const opts = [["all", "Everything", null], ...Object.entries(THEMES).map(([k, t]) => [k, t.label, t.color])];
   filters.innerHTML = opts.map(([k, label, c]) =>
-    `<button class="chip" data-k="${k}" aria-pressed="${k === active}"><span class="dot" style="background:${c}"></span>${label}</button>`).join("");
-  filters.querySelectorAll("button").forEach(btn => btn.onclick = () => {
-    active = btn.dataset.k; renderFilters();
-    board.querySelectorAll(".card").forEach(c => c.classList.toggle("dim", active !== "all" && c.dataset.theme !== active));
-  });
+    `<button class="chip" data-k="${k}" aria-pressed="${k === active}">${c ? `<span class="dot" style="background:${c}"></span>` : ""}${label}</button>`).join("");
+  filters.querySelectorAll(".chip").forEach(btn => btn.onclick = () => { active = btn.dataset.k; applyFilter(); });
 }
 
-function progress() {
+function updateStatus() {
   document.getElementById("progress").textContent = `${done.size} of ${ITEMS.length} in motion`;
+  hintEl.hidden = done.size > 0;
+  resetBtn.hidden = done.size === 0;
+  if (focusIdx === null) {
+    focusEl.innerHTML = "";
+    pickBtn.textContent = "✦ pick today's focus";
+  } else {
+    const [, a, b] = ITEMS[focusIdx];
+    focusEl.innerHTML = `<button class="focus-btn" id="focus-go">today, just this: <strong>${a} ${b}</strong></button>`;
+    document.getElementById("focus-go").onclick = () => scrollToCard(focusIdx);
+    pickBtn.textContent = "✦ pick another";
+  }
 }
 
-document.getElementById("shuffle").onclick = () => { order = shuffle(order); board.classList.add("anim"); render(); };
-document.getElementById("reset").onclick = () => { done.clear(); save(); render(); };
-document.getElementById("pick").onclick = () => {
-  const pool = order.filter(i => active === "all" || ITEMS[i][0] === active);
-  const idx = pool[Math.floor(Math.random() * pool.length)];
+function scrollToCard(idx) {
+  let card = cardEl(idx);
+  if (!card) return;
+  if (card.hidden) { active = "all"; applyFilter(); }
+  card.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "center" });
+}
+
+pickBtn.onclick = () => {
+  const visible = order.filter(i => active === "all" || ITEMS[i][0] === active);
+  const fresh = visible.filter(i => !done.has(i) && i !== focusIdx);
+  const pool = fresh.length ? fresh : (visible.filter(i => i !== focusIdx).length ? visible.filter(i => i !== focusIdx) : visible);
+  focusIdx = pool[Math.floor(Math.random() * pool.length)];
+  store(FOCUS_KEY, { date: todayKey(), idx: focusIdx });
   board.querySelectorAll(".picked").forEach(c => c.classList.remove("picked"));
-  const card = board.querySelector(`[data-idx="${idx}"]`);
-  card.classList.add("picked");
-  card.scrollIntoView({ behavior: "smooth", block: "center" });
-  const [, a, b] = ITEMS[idx];
-  focusEl.innerHTML = `today, just this: <strong>${a} ${b}</strong>`;
+  cardEl(focusIdx).classList.add("picked");
+  updateStatus();
+  scrollToCard(focusIdx);
 };
+
+document.getElementById("shuffle").onclick = () => {
+  order = shuffle(order);
+  render();
+  if (reducedMotion()) return;
+  board.classList.add("anim");
+  clearTimeout(board._animT);
+  board._animT = setTimeout(() => board.classList.remove("anim"), 900);
+};
+
+// two-tap confirm so one stray tap can't wipe progress
+let armT;
+resetBtn.onclick = () => {
+  if (!resetBtn.classList.contains("armed")) {
+    resetBtn.classList.add("armed");
+    resetBtn.textContent = `tap again to clear all ${done.size}`;
+    clearTimeout(armT);
+    armT = setTimeout(disarm, 3000);
+    return;
+  }
+  disarm();
+  done.clear(); store(DONE_KEY, []);
+  board.querySelectorAll(".card").forEach(c => setDone(c, +c.dataset.idx, false));
+  updateStatus();
+};
+function disarm() { clearTimeout(armT); resetBtn.classList.remove("armed"); resetBtn.textContent = "clear checkmarks"; }
 
 renderFilters();
 render();
